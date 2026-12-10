@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
 <title>מה זה חנ״י בעיניכם?</title>
 <meta name="claude:search" content="שאלון פתוח בעברית, שאלה אחת בכל מסך, עם פס התקדמות ושדות טקסט ארוכים. לבן ושחור עם צבע הדגשה אדום־ורוד ואיור של ערימת מכולות. סקר עובדים, טופס משוב, שאלון זהות ארגונית.">
 <style>
@@ -17,11 +19,11 @@
    COLOUR white ground, black ink, accent #ff0054 for progress, focus and the one key box
    TYPE   Polin (brand, embedded): 800 questions, 700 labels and buttons, 500 lead, 400 text, 300 placeholders
    LAYOUT one centred column up to 680px; on a phone the same column with sticky actions */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#0a0a0a,#f4f4f4);--soft:light-dark(#5c5c5c,#a9a9a9);--line:light-dark(#d9d9d9,#333);--field:light-dark(#fafafa,#151515);--ac:#ff0054;--ac-ink:#ffffff;--ac-soft:light-dark(#ffe5ee,#3a0716)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:#ffffff;--ink:#0a0a0a;--soft:#5c5c5c;--line:#d9d9d9;--field:#fafafa;--ac:#ff0054;--ac-ink:#ffffff}
+html{background:#ffffff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Polin,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Polin,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 button,input,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -67,7 +69,7 @@ h2{font-size:clamp(26px,4.6vw,36px);line-height:1.15;letter-spacing:-.015em;font
 
 <style>
 .field{width:100%;background:var(--field);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.6;outline:none;transition:border-color .2s,box-shadow .2s}
-.field:focus{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
+.field:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(255,0,84,.18)}
 textarea.field{min-height:200px;resize:none;overflow:hidden}
 .field::placeholder{color:var(--soft);opacity:.8;font-weight:300}
 label.l{display:block;font-weight:700;font-size:16px;margin:0 0 8px}
@@ -82,8 +84,8 @@ label.l{display:block;font-weight:700;font-size:16px;margin:0 0 8px}
 .ghost:hover{text-decoration-color:var(--ac)}
 .hint{font-size:14px;color:var(--soft)}
 .kb{display:none}
-@media (hover:hover) and (pointer:fine){.kb{display:inline}}
-@media (max-width:600px){.acts{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-top:18px}.btn{flex:1}}
+@media (hover:hover) and (pointer:fine) and (min-width:601px){.kb{display:inline}}
+@media (max-width:600px){.acts{margin-top:20px;gap:10px}.btn{flex:1 1 100%;order:1}.ghost{order:2;margin-inline:auto}.hint{flex:1 1 100%;order:3;text-align:center}main{padding-bottom:48px}}
 </style>
 
 <section class="step" data-step="1"><p class="count">שאלה 1 מתוך 4</p><h2><label for="q1">אם הייתם צריכים להסביר מה זה חנ״י לילד בן עשר, מה הייתם אומרים לו?</label></h2><textarea class="field" id="q1" name="q1" placeholder="כתבו כאן במילים שלכם…"></textarea><div class="acts"><button class="btn" type="button" data-go="next">המשך</button><button class="ghost" type="button" data-go="prev">חזרה</button><span class="hint kb">או Ctrl+Enter</span></div></section>
